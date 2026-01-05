@@ -24,11 +24,8 @@ const TitleScreen: React.FC<TitleScreenProps> = ({
     <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
       {/* 배경 */}
       <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, hsl(220 20% 12%) 0%, hsl(220 25% 6%) 100%)",
-        }}
+          className="absolute inset-0 bg-cover bg-center"
+  style={{ backgroundImage: "url('/assets/bg/tite_theme.png')" }}
       />
 
       {/* 장식 효과 */}
@@ -52,11 +49,11 @@ const TitleScreen: React.FC<TitleScreenProps> = ({
       {/* 콘텐츠 */}
       <div className="relative z-10 text-center px-4 animate-fade-in">
         {/* 타이틀 */}
-        <h1 className="text-5xl md:text-7xl font-dialogue font-bold mb-4 text-gradient-gold">
-          Visual Novel
+        <h1 className="text-5xl md:text-7xl font-dialogue font-bold mb-4 text-neutral-800">
+          환락의 땅
         </h1>
-        <p className="text-muted-foreground text-lg mb-12 font-body">
-          당신의 이야기가 시작됩니다
+        <p className="text-neutral-800 text-lg mb-12 font-body">
+          반드시 살아남아야 한다
         </p>
 
         {/* 메뉴 버튼들 */}
@@ -102,14 +99,14 @@ const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
 
         {/* 저작권 표시 */}
-        <p className="mt-16 text-xs text-muted-foreground/50">
+        <p className="mt-16 text-xs text-neutral-500">
           © 2025 Your Visual Novel. All rights reserved.
         </p>
       </div>
 
       {/* 클릭 안내 */}
       <div className="absolute bottom-8 left-0 right-0 text-center">
-        <p className="text-sm text-muted-foreground/60 animate-pulse">
+        <p className="text-sm text-neutral-999 animate-pulse">
           위 버튼을 클릭하여 시작하세요
         </p>
       </div>

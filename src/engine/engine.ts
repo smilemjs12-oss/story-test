@@ -16,6 +16,13 @@ export interface GameState {
   flags: Record<string, boolean | number>;
   affection: Record<string, number>;
   inventory: string[];
+
+  // ✅ 플레이어 정보
+  player: {
+    name: string;
+  };
+
+  // (선택) 기타 확장용
   [key: string]: unknown;
 }
 
@@ -70,17 +77,29 @@ export const applySetOperations = (
 ): GameState => {
   const newState = deepClone(state);
 
+  const setByPath = (obj: any, path: string, val: any) => {
+    const keys = path.split(".");
+    const last = keys.pop()!;
+    let cur = obj;
+    for (const k of keys) {
+      if (cur[k] == null || typeof cur[k] !== "object") cur[k] = {};
+      cur = cur[k];
+    }
+    cur[last] = val;
+  };
+
   for (const [key, value] of Object.entries(set)) {
     const parts = key.split(".");
-    
+    let handled = false;
+
     if (parts.length === 2) {
       const [category, name] = parts;
-      
+
       if (category === "flags") {
+        handled = true;
         if (typeof value === "boolean") {
           newState.flags[name] = value;
         } else if (typeof value === "string") {
-          // "+1", "-1" 등의 연산
           const match = value.match(/^([+-])(\d+)$/);
           if (match) {
             const op = match[1];
@@ -91,9 +110,10 @@ export const applySetOperations = (
             newState.flags[name] = value === "true";
           }
         } else {
-          newState.flags[name] = value;
+          newState.flags[name] = value as any;
         }
       } else if (category === "affection") {
+        handled = true;
         if (typeof value === "number") {
           newState.affection[name] = value;
         } else if (typeof value === "string") {
@@ -108,6 +128,7 @@ export const applySetOperations = (
           }
         }
       } else if (category === "inventory" && typeof value === "string") {
+        handled = true;
         if (value.startsWith("+")) {
           newState.inventory.push(value.slice(1));
         } else if (value.startsWith("-")) {
@@ -115,6 +136,11 @@ export const applySetOperations = (
           newState.inventory = newState.inventory.filter((i) => i !== item);
         }
       }
+    }
+
+    // ✅ 핵심: 위에서 처리 못 한 건 전부 그대로 저장
+    if (!handled) {
+      setByPath(newState, key, value);
     }
   }
 

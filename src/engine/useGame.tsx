@@ -271,6 +271,9 @@ interface GameContextValue extends GameContextState {
   nextLine: () => void;
   selectChoice: (choice: Choice) => void;
 
+    // ✅ 추가: 게임 상태 일부 업데이트
+  updateState: (patch: Partial<GameState>) => void;
+
   // 저장/불러오기
   saveGame: (slot: number) => void;
   loadGame: (slot: number) => boolean;
@@ -318,6 +321,10 @@ export const GameProvider: React.FC<GameProviderProps> = ({ children }) => {
   const selectChoice = useCallback((choice: Choice) => {
     dispatch({ type: "SELECT_CHOICE", payload: { choice } });
   }, []);
+
+  const updateState = useCallback((patch: Partial<GameState>) => {
+  dispatch({ type: "UPDATE_STATE", payload: patch });
+}, []);
 
   // 저장/불러오기
   const saveGame = useCallback(
@@ -388,6 +395,7 @@ export const GameProvider: React.FC<GameProviderProps> = ({ children }) => {
     goTo,
     nextLine,
     selectChoice,
+    updateState,
     saveGame,
     loadGame,
     getSlots,

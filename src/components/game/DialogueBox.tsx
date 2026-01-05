@@ -6,9 +6,14 @@ import React, { useEffect, useState } from "react";
 import { useGame } from "@/engine";
 
 const DialogueBox: React.FC = () => {
-  const { currentLine, showChoices, isEnding } = useGame();
+  const { currentLine, showChoices, isEnding, gameState } = useGame();
   const [displayedText, setDisplayedText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const formatText = (text: string) => {
+    console.log("player name:", (gameState as any)?.player?.name);
+const name = (gameState as any)?.player?.name?.toString?.().trim?.() || "여행자";
+return text.split("{name}").join(name);
+};
 
   // 타이핑 효과
   useEffect(() => {
@@ -20,7 +25,7 @@ const DialogueBox: React.FC = () => {
     setIsTyping(true);
     setDisplayedText("");
     
-    const text = currentLine.text;
+     const text = formatText(currentLine.text);
     let index = 0;
     
     const timer = setInterval(() => {
@@ -54,7 +59,7 @@ const DialogueBox: React.FC = () => {
         {!isNarration && (
           <div className="px-6 pt-4">
             <span className="inline-block px-4 py-1 rounded-full bg-primary/20 text-speaker font-dialogue font-semibold text-lg">
-              {currentLine.speaker}
+              {formatText(currentLine.speaker)}
             </span>
           </div>
         )}

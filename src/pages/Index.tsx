@@ -16,6 +16,7 @@ import {
   SettingsModal,
   TitleScreen,
 } from "@/components/game";
+import SceneInput from "@/components/game/SceneInput";
 
 const GameContent: React.FC = () => {
   const { isPlaying, newGame, loadAutoSaveData, nextLine, showChoices, isEnding } = useGame();
@@ -103,6 +104,10 @@ const GameContent: React.FC = () => {
 
       {/* 대사창 */}
       <DialogueBox />
+
+
+      {/* 입력창 */}
+      <SceneInput />
 
       {/* 선택지 */}
       <ChoiceList />
