@@ -73,15 +73,6 @@ const DialogueBox: React.FC = () => {
           </p>
         </div>
 
-        {/* 클릭 안내 */}
-        {!isTyping && !isEnding && (
-          <div className="pb-4 text-center">
-            <span className="text-muted-foreground text-sm animate-pulse">
-              ▼ 클릭하여 진행
-            </span>
-          </div>
-        )}
-
         {/* 엔딩 표시 */}
         {isEnding && !isTyping && (
           <div className="pb-4 text-center">
