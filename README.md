@@ -1,73 +1,62 @@
-# Welcome to your Lovable project
+# 📖 Visual Novel Engine - 비주얼 노벨 엔진
 
-## Project info
+웹 기반 비주얼 노벨 엔진입니다. **초보자도 쉽게 스토리를 수정**할 수 있도록 설계되었습니다.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## 🗂️ 프로젝트 구조
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```
+src/
+├── data/scenes.ts        # ⭐ 스토리 데이터 (여기만 수정!)
+├── engine/               # 게임 엔진 (수정 불필요)
+└── components/game/      # UI 컴포넌트
+public/assets/            # 리소스 폴더
+├── bg/                   # 배경 이미지 (.jpg)
+├── sprite/               # 캐릭터 (.png)
+├── sfx/                  # 효과음 (.mp3)
+└── bgm/                  # 배경음악 (.mp3)
 ```
 
-**Edit a file directly in GitHub**
+## ✏️ 스토리 수정 방법
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+**수정 파일:** `src/data/scenes.ts`
 
-**Use GitHub Codespaces**
+### 장면 추가
+```typescript
+{ id: "my_scene", title: "장면제목", lines: [
+  { speaker: "", text: "나레이션..." },
+  { speaker: "철수", text: "대사", sprite: "철수_웃음" }
+], next: "다음장면id" }
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### 선택지 추가
+```typescript
+choices: [
+  { text: "선택1", to: "scene_a" },
+  { text: "선택2", to: "scene_b", set: { "affection.hero": "+5" } },
+  { text: "비밀선택", to: "scene_c", if: "flags.hasKey === true" }
+]
+```
 
-## What technologies are used for this project?
+### 변수 사용
+- `flags.이름`: true/false 플래그
+- `affection.이름`: 호감도 숫자
+- 초기값은 `initialState`에서 설정
 
-This project is built with:
+### 리소스 사용
+```typescript
+{ speaker: "", text: "아침이다", bg: "morning", bgm: "happy", sprite: "hero_smile" }
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 🎮 조작법
+- **클릭/Enter/Space**: 다음 진행
+- **Esc**: 메뉴 닫기
+- **우측 메뉴**: 로그, 저장, 불러오기, 설정
 
-## How can I deploy this project?
+## 💾 저장 시스템
+- 3개 슬롯 + 자동저장 지원
+- 브라우저 재접속 시 이어하기 가능
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## 🚀 실행
+```bash
+npm install && npm run dev
+```
